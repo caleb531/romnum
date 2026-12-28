@@ -27,9 +27,10 @@ def test_encode(integer, romnum):
     assert encode(integer) == romnum
 
 
-def test_invalid_integer():
+@pytest.mark.parametrize("integer", ["abc", "²", "Ⅳ"])
+def test_invalid_integer(integer):
     with pytest.raises(RomanNumeralException):
-        encode("abc")
+        encode(integer)
 
 
 @patch("sys.argv", ["romnum.pyr", "encode", "47"])
@@ -59,9 +60,10 @@ def test_invalid_case():
         decode("mmxviii")
 
 
-def test_invalid_characters():
+@pytest.mark.parametrize("romnum", ["xyz", "IV\n"])
+def test_invalid_characters(romnum):
     with pytest.raises(RomanNumeralException):
-        decode("xyz")
+        decode(romnum)
 
 
 @patch("sys.argv", ["romnum.pyr", "decode", "XLVII"])

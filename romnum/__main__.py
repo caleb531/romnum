@@ -36,7 +36,7 @@ def get_decoding_map():
 # Encode the given integer as a roman numeral
 def encode(integer):
     # Verify that the input is a valid integer
-    if not str(integer).isnumeric():
+    if not str(integer).isdecimal():
         raise RomanNumeralException("Invalid integer: {}".format(integer))
 
     encoding_map = get_encoding_map()
@@ -55,7 +55,7 @@ def encode(integer):
 def decode(romnum):
     # Verify immediately if the given Roman Numeral is syntactically correct
     # before performing any conversion
-    if not re.search(ROMNUM_PATT, romnum):
+    if not re.fullmatch(ROMNUM_PATT, romnum):
         raise RomanNumeralException("Invalid Roman Numeral: {}".format(romnum))
 
     decoding_map = get_decoding_map()
